@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mealgenie: plan dinners, get one shopping list</title>
+<meta name="description" content="Pick the days you're cooking, fill the week from your own dishes, and get one shopping list with amounts added up and sorted by aisle.">
+<link rel="canonical" href="https://mealgenie.github.io/">
+<meta property="og:title" content="mealgenie: plan dinners, get one shopping list">
+<meta property="og:description" content="Fill the week from your own dishes and get one merged shopping list.">
+<meta property="og:url" content="https://mealgenie.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath d='M0 0h11v32H0zM21 0h11v32H21z' fill='%232456b8' opacity='.55'/%3E%3Cpath d='M0 0h32v11H0zM0 21h32v11H0z' fill='%232456b8' opacity='.55'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="cloth"><div class="cardlet"><h1>mealgenie</h1><p>Plan dinners from dishes you already make.</p></div></div></header>
+<main>
+<section class="week" aria-labelledby="wh">
+  <h2 id="wh">Your week</h2>
+  <fieldset><legend>Days you're cooking</legend><div id="days"></div></fieldset>
+  <div class="row"><div><label for="servings">Servings</label><input id="servings" type="number" min="1" max="50" inputmode="numeric"></div>
+  <button type="button" id="fill" class="main">Fill my week</button></div>
+  <ol id="plan"></ol>
+  <p id="msg" role="status"></p>
+  <div class="avoid"><label for="avoid">Leave out dishes that mention</label><input id="avoid" autocomplete="off" maxlength="400" placeholder="peanut, egg, shrimp" aria-describedby="warn">
+  <p id="avoidmsg" role="status"></p>
+  <p id="warn"><strong>For allergies, always read the packet.</strong> This only searches the words in your dishes. It doesn't know that pesto can contain nuts or that butter is made from milk, so list each ingredient by name.</p></div>
+</section>
+<section class="shop" aria-labelledby="sh">
+  <h2 id="sh">Shopping list</h2>
+  <p id="shopnote"></p>
+  <div id="list"></div>
+  <div class="acts" id="shopacts"><button type="button" id="copy">Copy list</button><button type="button" id="print">Print</button><button type="button" id="untick">Clear ticks</button></div>
+</section>
+<section class="dishes" aria-labelledby="dh">
+  <div class="dhead"><h2 id="dh">Your dishes</h2><button type="button" id="new" class="main">Add a dish</button></div>
+  <ul id="dishes"></ul>
+  <div class="acts"><button type="button" id="export">Export to a file</button><button type="button" id="importb">Import from a file</button><input type="file" id="file" accept=".json,application/json" aria-label="Import file" hidden></div>
+  <p>Everything is saved in this browser only. Export a file to back it up or move it to another device.</p>
+</section>
+</main>
+<dialog id="editor" aria-labelledby="eh"><form id="form" novalidate>
+  <h2 id="eh">Dish</h2>
+  <div class="row"><div class="grow"><label for="dname">Name</label><input id="dname" maxlength="80" autocomplete="off"></div><div><label for="dserves">Serves</label><input id="dserves" type="number" min="1" max="50" inputmode="numeric"></div></div>
+  <label for="dlines">Ingredients, one per line</label><textarea id="dlines" rows="8" spellcheck="false" aria-describedby="dhelp"></textarea>
+  <p id="dhelp">Write the amount first, like "200 g rice" or "1 1/2 cups milk". To choose an aisle yourself, end the line with @ and its name, like "@ frozen".</p>
+  <details><summary>How this will be read</summary><ul id="read"></ul></details>
+  <label for="dnote">Note (optional)</label><textarea id="dnote" rows="2" maxlength="300"></textarea>
+  <p id="derr" role="alert"></p>
+  <div class="acts"><button class="main">Save dish</button><button type="button" id="cancel">Cancel</button><button type="button" id="del">Delete dish</button></div>
+</form></dialog>
+<footer><p>Cups are counted as 240 ml, tablespoons 15 ml, teaspoons 5 ml. Not affiliated with any other product called Meal Genie. <a href="https://github.com/mealgenie/mealgenie.github.io">Code on GitHub</a></p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
