@@ -11,8 +11,16 @@
 <meta property="og:url" content="https://mealgenie.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath d='M0 0h11v32H0zM21 0h11v32H21z' fill='%232456b8' opacity='.55'/%3E%3Cpath d='M0 0h32v11H0zM0 21h32v11H0z' fill='%232456b8' opacity='.55'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+<script src="guide.js" defer></script>
 </head>
 <body>
+<!-- guide:bar -->
+<div class="gd-bar" role="navigation" aria-label="About this site">
+<p><strong>mealgenie</strong> <span>Plan a week of dinners from dishes you already cook.</span></p>
+<div><button type="button" data-goto="gd-what">What it is</button><button type="button" data-goto="gd-how">How it works</button><button type="button" data-goto="gd-examples">Examples</button><button type="button" data-goto="gd-questions">Questions</button><a href="https://github.com/mealgenie/mealgenie.github.io">GitHub</a></div>
+</div>
+<!-- /guide:bar -->
 <header><div class="cloth"><div class="cardlet"><h1>mealgenie</h1><p>Plan dinners from dishes you already make.</p></div></div></header>
 <main>
 <section class="week" aria-labelledby="wh">
@@ -49,6 +57,33 @@
   <p id="derr" role="alert"></p>
   <div class="acts"><button class="main">Save dish</button><button type="button" id="cancel">Cancel</button><button type="button" id="del">Delete dish</button></div>
 </form></dialog>
+<!-- guide -->
+<div class="gd" role="region" aria-label="Guide">
+<div class="gd-sec" id="gd-what" tabindex="-1"><h2>What is mealgenie?</h2><div>
+<p class="gd-lead">Most families cook the same dozen dinners. The tiring part is deciding which one, every day, and then buying four onions because three recipes each asked for some. mealgenie takes that over using your own dishes, not recipes from strangers.</p>
+<p>You keep a list of dishes with their ingredients. Press one button and it fills your week, using every dish once before it repeats any. At the same time it writes one shopping list, with the same ingredients added together and grouped by aisle.</p>
+<h3>Who it’s for</h3>
+<ul><li>Households tired of asking “what’s for dinner?”</li><li>Anyone who shops once a week</li><li>People who want less food left over</li></ul></div></div>
+<div class="gd-sec" id="gd-how" tabindex="-1"><h2>How it works</h2>
+<ol><li><h3>Add your dishes</h3><p>Twelve simple ones are included. Write one ingredient per line, amount first.</p></li>
+<li><h3>Choose days and servings</h3><p>Pick the days you’ll cook and for how many people.</p></li>
+<li><h3>Fill my week</h3><p>Tick “Keep” on the ones you like, then press again to change the rest.</p></li>
+<li><h3>Shop from the list</h3><p>Tick what you already have, then copy or print what’s left.</p></li></ol></div>
+<div class="gd-sec" id="gd-examples" tabindex="-1"><h2>Examples</h2><div class="gd-exs">
+<div class="gd-ex"><h3>Two dishes, one bag of rice</h3><p class="gd-l">You enter</p><pre tabindex="0">Risotto: 600 g rice, 1/2 onion
+Curry: 0.5 kg rice, 1/2 onion</pre><p class="gd-l">You get</p><pre class="gd-out" tabindex="0">rice 1.1 kg
+onion 1</pre><p>Halves are added before rounding, so you buy one onion and not two.</p></div>
+<div class="gd-ex"><h3>How a line is read</h3><p class="gd-l">You enter</p><pre tabindex="0">1 1/2 cups milk</pre><p class="gd-l">You get</p><pre class="gd-out" tabindex="0">Amount 1.5, unit cup, item milk
+Aisle: Dairy and eggs</pre><p>Add “@ frozen” to the end of a line to choose the aisle yourself.</p></div></div></div>
+<div class="gd-sec" id="gd-questions" tabindex="-1"><h2>Questions</h2><div>
+<h3>Can I rely on it for an allergy?</h3>
+<p>No. It only searches for the words you list. It doesn’t know that pesto may contain nuts, so always read the packet.</p>
+<h3>Why do I see rice twice?</h3>
+<p>One dish measures it in cups and another in grams. Weight and volume are never converted into each other, because that depends on the food.</p>
+<h3>How do I move my dishes to another device?</h3>
+<p>Export them to a file and import it on the other device. Everything is saved in one browser only.</p></div></div>
+</div>
+<!-- /guide -->
 <footer><p>Cups are counted as 240 ml, tablespoons 15 ml, teaspoons 5 ml. Not affiliated with any other product called Meal Genie. <a href="https://github.com/mealgenie/mealgenie.github.io">Code on GitHub</a></p></footer>
 <script type="module" src="app.js"></script>
 </body>
